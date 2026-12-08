@@ -1,4 +1,5 @@
 import { CLUBS, HOLE_INFO, SURFACE_LABELS } from './constants';
+import rytcLogo from './rytc.png';
 import { getSurfaceAt } from './terrain';
 import { CameraMode, Club, Spin, SurfaceType, SwingPhase, Wind } from './types';
 
@@ -44,13 +45,16 @@ export class GameHud {
   constructor(root: HTMLElement, callbacks: HudCallbacks) {
     root.innerHTML = `
       <div class="hud-row">
-        <div class="panel">
-          <div class="hole-title">HOLE ${HOLE_INFO.number} • ${HOLE_INFO.name} (PAR ${HOLE_INFO.par})</div>
-          <div class="hole-stats">
-            <div>Stroke: <span class="stat-val" id="hud-stroke">1</span></div>
-            <div>Pin: <span class="stat-val" id="hud-dist">340</span> yds</div>
+        <div class="left-top">
+          <img class="brand-logo" src="${rytcLogo}" alt="RYTC Logo" />
+          <div class="panel">
+            <div class="hole-title">HOLE ${HOLE_INFO.number} • ${HOLE_INFO.name} (PAR ${HOLE_INFO.par})</div>
+            <div class="hole-stats">
+              <div>Stroke: <span class="stat-val" id="hud-stroke">1</span></div>
+              <div>Pin: <span class="stat-val" id="hud-dist">340</span> yds</div>
+            </div>
+            <div class="surface-badge" id="hud-surface">TEE</div>
           </div>
-          <div class="surface-badge" id="hud-surface">TEE</div>
         </div>
 
         <div class="right-top">
